@@ -1,98 +1,85 @@
-# vinext-starter
+# PetecaBuy — Landing page de lançamento
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+Landing page mobile-first criada para anunciar a inauguração da PetecaBuy e
+apresentar a marca como uma experiência de compra prática, rápida e confiável.
 
-## Prerequisites
+## Stack
 
-- Node.js `>=22.13.0`
+- React 19
+- TypeScript
+- Node.js 22+
+- Next.js 16 com vinext
+- Motion for React
+- Tailwind CSS 4
+- Cloudflare Workers / Sites
 
-## Quick Start
+## Experiência
 
-```bash
+A direção visual segue a identidade oficial da PetecaBuy:
+
+- azul-marinho #0A1B3D;
+- azul elétrico #146EFF;
+- branco e tons claros de apoio;
+- tipografia Poppins;
+- movimento inspirado nas três barras de velocidade do símbolo.
+
+A página usa a ideia de **Rota Peteca**. Produtos avançam até o hub da marca na
+abertura, categorias ficam disponíveis em um trilho nativo para toque e um
+pacote percorre as etapas “Encontre, Compre, Receba” conforme a rolagem.
+
+Animações respeitam **prefers-reduced-motion**, todos os CTAs têm foco visível e
+os alvos de toque foram dimensionados para celular.
+
+## Rodando localmente
+
+~~~bash
 npm install
 npm run dev
-npm run build
-```
+~~~
 
-This starter does not use `wrangler.jsonc`.
+Abra a URL informada pelo terminal.
 
-## Included Shape
+## Validação
 
-- edit site code under `app/`
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+~~~bash
+npm run lint
+npx tsc --noEmit
+npm test
+~~~
 
-## Workspace Auth Headers
+O teste executa uma compilação de produção e verifica:
 
-OpenAI workspace sites can read the current user's email from
-`oai-authenticated-user-email`.
+- renderização da landing page;
+- metadados e conteúdo da PetecaBuy;
+- remoção completa da tela provisória;
+- presença dos ativos oficiais;
+- suporte a redução de movimento.
 
-SIWC-authenticated workspace sites may also receive
-`oai-authenticated-user-full-name` when the user's SIWC profile has a non-empty
-`name` claim. The full-name value is percent-encoded UTF-8 and is accompanied by
-`oai-authenticated-user-full-name-encoding: percent-encoded-utf-8`.
+## Estrutura principal
 
-Treat the full name as optional and fall back to email when it is absent:
+~~~text
+app/
+  globals.css    identidade, responsividade e animações
+  layout.tsx     Poppins, SEO, Open Graph e viewport
+  page.tsx       conteúdo e interações da landing page
+public/
+  petecabuy-mark.png
+  og-petecabuy.png
+tests/
+  rendered-html.test.mjs
+~~~
 
-```tsx
-import { headers } from "next/headers";
+## Fluxo Git
 
-export default async function Home() {
-  const requestHeaders = await headers();
-  const email = requestHeaders.get("oai-authenticated-user-email");
-  const encodedFullName = requestHeaders.get("oai-authenticated-user-full-name");
-  const fullName =
-    encodedFullName &&
-    requestHeaders.get("oai-authenticated-user-full-name-encoding") ===
-      "percent-encoded-utf-8"
-      ? decodeURIComponent(encodedFullName)
-      : null;
+O desenvolvimento acontece em branches **agent/**. A branch **main** só deve
+receber uma versão depois de revisão e autorização explícita do proprietário.
 
-  const displayName = fullName ?? email;
-  // ...
-}
-```
+Branch atual do protótipo:
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+~~~text
+agent/launch-prototype
+~~~
 
-Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
-optional or required ChatGPT sign-in:
+## Marca
 
-- Use `getChatGPTUser()` for optional signed-in UI.
-- Use `requireChatGPTUser(returnTo)` for server-rendered pages that should send
-  anonymous visitors through Sign in with ChatGPT.
-- Use `chatGPTSignInPath(returnTo)` and `chatGPTSignOutPath(returnTo)` for
-  browser links or actions.
-- Pass a same-origin relative `returnTo` path for the destination after sign-in
-  or sign-out. The helper validates and safely encodes it.
-- Mark protected pages with `export const dynamic = "force-dynamic"` because
-  they depend on per-request identity headers.
-
-Dispatch owns `/signin-with-chatgpt`, `/signout-with-chatgpt`, `/callback`, the
-OAuth cookies, and identity header injection. Do not implement app routes for
-those reserved paths. Routes that do not import and call the helper remain
-anonymous-compatible.
-
-SIWC establishes identity only; it does not prove workspace membership. Use the
-Sites hosting platform's access policy controls for workspace-wide restrictions,
-or enforce explicit server-side membership or allowlist checks.
-
-Use SIWC for account pages, user-specific dashboards, saved records, and write
-actions tied to the current ChatGPT user. Leave public content anonymous.
-
-## Useful Commands
-
-- `npm run dev`: start local development
-- `npm run build`: verify the vinext build output
-- `npm test`: build the starter and verify its rendered loading skeleton
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+PetecaBuy — Tudo que você precisa, em um só lugar.
