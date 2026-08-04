@@ -1,24 +1,67 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const poppins = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Starter Project",
-  description: "A clean starting point for building your site.",
+  metadataBase: new URL("https://petecabuy.com.br"),
+  title: "PetecaBuy | Tudo que você precisa, em um só lugar.",
+  description:
+    "A PetecaBuy está chegando para tornar suas compras mais simples, rápidas e seguras.",
+  applicationName: "PetecaBuy",
+  keywords: [
+    "PetecaBuy",
+    "e-commerce",
+    "compras online",
+    "tecnologia",
+    "casa",
+    "beleza",
+    "esportes",
+  ],
+  authors: [{ name: "PetecaBuy" }],
+  creator: "PetecaBuy",
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: "/petecabuy-mark.png",
+    shortcut: "/petecabuy-mark.png",
+    apple: "/petecabuy-mark.png",
   },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: "/",
+    siteName: "PetecaBuy",
+    title: "PetecaBuy | Tudo que você precisa, em um só lugar.",
+    description:
+      "Uma nova experiência de compra está a caminho. Prática, rápida e confiável.",
+    images: [
+      {
+        url: "/og-petecabuy.png",
+        width: 1674,
+        height: 941,
+        alt: "PetecaBuy — Tudo que você precisa, em um só lugar.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "PetecaBuy | Tudo que você precisa, em um só lugar.",
+    description:
+      "Uma nova experiência de compra está a caminho. Prática, rápida e confiável.",
+    images: ["/og-petecabuy.png"],
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#0A1B3D",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({
@@ -27,12 +70,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="pt-BR">
+      <body className={poppins.variable}>{children}</body>
     </html>
   );
 }
