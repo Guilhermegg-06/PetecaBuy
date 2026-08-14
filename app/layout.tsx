@@ -5,55 +5,53 @@ import "./globals.css";
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://petecabuy.com.br"),
-  title: "PetecaBuy | Tudo que você precisa, em um só lugar.",
+  title: "PetecaBuy | Tecnologia que simplifica",
   description:
-    "A PetecaBuy está chegando para tornar suas compras mais simples, rápidas e seguras.",
+    "Tecnologia, acessórios e produtos selecionados para trazer mais praticidade, desempenho e confiança ao seu dia.",
   applicationName: "PetecaBuy",
   keywords: [
     "PetecaBuy",
-    "e-commerce",
-    "compras online",
     "tecnologia",
-    "casa",
-    "beleza",
-    "esportes",
+    "acessórios",
+    "headphones",
+    "informática",
+    "carregadores",
+    "wearables",
   ],
   authors: [{ name: "PetecaBuy" }],
   creator: "PetecaBuy",
   icons: {
-    icon: "/petecabuy-mark.png",
-    shortcut: "/petecabuy-mark.png",
-    apple: "/petecabuy-mark.png",
+    icon: "/assets/logo/petecabuy-icon.png",
+    shortcut: "/assets/logo/petecabuy-icon.png",
+    apple: "/assets/logo/petecabuy-icon.png",
   },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: "/",
     siteName: "PetecaBuy",
-    title: "PetecaBuy | Tudo que você precisa, em um só lugar.",
-    description:
-      "Uma nova experiência de compra está a caminho. Prática, rápida e confiável.",
+    title: "PetecaBuy | Tecnologia que simplifica",
+    description: "Produtos que fazem a diferença.",
     images: [
       {
-        url: "/og-petecabuy.png",
-        width: 1674,
-        height: 941,
-        alt: "PetecaBuy — Tudo que você precisa, em um só lugar.",
+        url: "/og.png",
+        width: 1536,
+        height: 1024,
+        alt: "PetecaBuy — Tecnologia que simplifica. Produtos que fazem a diferença.",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PetecaBuy | Tudo que você precisa, em um só lugar.",
-    description:
-      "Uma nova experiência de compra está a caminho. Prática, rápida e confiável.",
-    images: ["/og-petecabuy.png"],
+    title: "PetecaBuy | Tecnologia que simplifica",
+    description: "Produtos que fazem a diferença.",
+    images: ["/og.png"],
   },
 };
 
