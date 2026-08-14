@@ -1,43 +1,37 @@
-# PetecaBuy — Landing page de lançamento
+# PetecaBuy — Landing page institucional
 
-Landing page mobile-first criada para anunciar a inauguração da PetecaBuy e
-apresentar a marca como uma experiência de compra prática, rápida e confiável.
+Portfólio institucional premium da PetecaBuy, desenvolvido com React,
+TypeScript, Vite/vinext e Framer Motion.
+
+## Experiência
+
+- Header sticky responsivo com navegação suave
+- Hero cinematográfico com órbitas, produtos flutuantes e parallax
+- Categorias de produtos com microinterações
+- Seção de confiança e qualidade
+- Showcase preparado para vídeo
+- Grid preparado para imagens do Instagram
+- Marquees contínuos, CTA institucional e footer
+- Suporte a **prefers-reduced-motion**
 
 ## Stack
 
 - React 19
 - TypeScript
-- Node.js 22+
-- Next.js 16 com vinext
-- Motion for React
+- Next.js 16 sobre vinext/Vite
+- Framer Motion
+- Lucide React
 - Tailwind CSS 4
 - Cloudflare Workers / Sites
 
-## Experiência
-
-A direção visual segue a identidade oficial da PetecaBuy:
-
-- azul-marinho #0A1B3D;
-- azul elétrico #146EFF;
-- branco e tons claros de apoio;
-- tipografia Poppins;
-- movimento inspirado nas três barras de velocidade do símbolo.
-
-A página usa a ideia de **Rota Peteca**. Produtos avançam até o hub da marca na
-abertura, categorias ficam disponíveis em um trilho nativo para toque e um
-pacote percorre as etapas “Encontre, Compre, Receba” conforme a rolagem.
-
-Animações respeitam **prefers-reduced-motion**, todos os CTAs têm foco visível e
-os alvos de toque foram dimensionados para celular.
-
-## Rodando localmente
+## Desenvolvimento
 
 ~~~bash
 npm install
 npm run dev
 ~~~
 
-Abra a URL informada pelo terminal.
+Abra a URL exibida no terminal.
 
 ## Validação
 
@@ -47,39 +41,51 @@ npx tsc --noEmit
 npm test
 ~~~
 
-O teste executa uma compilação de produção e verifica:
+## Assets
 
-- renderização da landing page;
-- metadados e conteúdo da PetecaBuy;
-- remoção completa da tela provisória;
-- presença dos ativos oficiais;
-- suporte a redução de movimento.
+Os arquivos finais devem ser inseridos nestas pastas:
 
-## Estrutura principal
+~~~text
+public/assets/
+  logo/
+  products/
+  instagram/
+  videos/
+~~~
+
+Os produtos, posts e vídeo ainda ausentes possuem placeholders identificados
+explicitamente no código. O vídeo será ativado ao adicionar
+**public/assets/videos/showcase.mp4** e mudar
+**SHOWCASE_VIDEO_AVAILABLE** para **true** em **app/data/content.ts**.
+
+## Estrutura
 
 ~~~text
 app/
-  globals.css    identidade, responsividade e animações
-  layout.tsx     Poppins, SEO, Open Graph e viewport
-  page.tsx       conteúdo e interações da landing page
-public/
-  petecabuy-mark.png
-  og-petecabuy.png
-tests/
-  rendered-html.test.mjs
+  components/
+    ui/
+    Header.tsx
+    Hero.tsx
+    ProductOrbit.tsx
+    Categories.tsx
+    WhyPetecaBuy.tsx
+    ProductShowcase.tsx
+    InstagramSection.tsx
+    CTASection.tsx
+    Footer.tsx
+  data/
+  hooks/
+  globals.css
+  layout.tsx
+  page.tsx
 ~~~
 
-## Fluxo Git
+## Git
 
-O desenvolvimento acontece em branches **agent/**. A branch **main** só deve
-receber uma versão depois de revisão e autorização explícita do proprietário.
-
-Branch atual do protótipo:
+O desenvolvimento desta versão está isolado em:
 
 ~~~text
-agent/launch-prototype
+agent/premium-portfolio-v1
 ~~~
 
-## Marca
-
-PetecaBuy — Tudo que você precisa, em um só lugar.
+A branch principal só deve receber a versão após aprovação.
