@@ -1,21 +1,26 @@
-import Image from "next/image";
+import { Categories } from "./components/Categories";
+import { CTASection } from "./components/CTASection";
+import { Footer } from "./components/Footer";
+import { Header } from "./components/Header";
+import { Hero } from "./components/Hero";
+import { InstagramSection } from "./components/InstagramSection";
+import { Marquee } from "./components/Marquee";
+import { ProductShowcase } from "./components/ProductShowcase";
+import { WhyPetecaBuy } from "./components/WhyPetecaBuy";
 
 export default function Home() {
   return (
-    <main className="brand-screen">
-      <header className="brand-lockup" aria-label="PetecaBuy">
-        <Image
-          className="brand-logo"
-          src="/petecabuy-mark.png"
-          width={64}
-          height={64}
-          priority
-          alt="Símbolo da PetecaBuy"
-        />
-        <h1 className="brand-name">
-          Peteca<span>Buy</span>
-        </h1>
-      </header>
+    <main>
+      <Header />
+      <Hero />
+      <Marquee />
+      <Categories />
+      <WhyPetecaBuy />
+      <Marquee reverse />
+      <ProductShowcase />
+      <InstagramSection />
+      <CTASection />
+      <Footer />
     </main>
   );
 }
