@@ -6,12 +6,10 @@ TypeScript, Vite/vinext e Framer Motion.
 ## Experiência
 
 - Header sticky responsivo com navegação suave
-- Hero cinematográfico com órbitas, produtos flutuantes e parallax
-- Categorias de produtos com microinterações
-- Seção de confiança e qualidade
-- Showcase preparado para vídeo
-- Grid preparado para imagens do Instagram
-- Marquees contínuos, CTA institucional e footer
+- Hero compacto com núcleo PetecaBuy, produtos reais e parallax
+- Faixa horizontal com seis categorias e recortes dos produtos
+- Painéis de confiança, showcase e Instagram inspirados na referência
+- CTA institucional compacto e footer
 - Suporte a **prefers-reduced-motion**
 
 ## Stack
@@ -53,10 +51,9 @@ public/assets/
   videos/
 ~~~
 
-Os produtos, posts e vídeo ainda ausentes possuem placeholders identificados
-explicitamente no código. O vídeo será ativado ao adicionar
-**public/assets/videos/showcase.mp4** e mudar
-**SHOWCASE_VIDEO_AVAILABLE** para **true** em **app/data/content.ts**.
+O conjunto visual principal está em
+**public/assets/products/hero-products-v3.png**. A imagem é reutilizada em
+recortes para manter coerência entre hero, categorias, showcase e Instagram.
 
 ## Estrutura
 
@@ -85,7 +82,7 @@ app/
 O desenvolvimento desta versão está isolado em:
 
 ~~~text
-agent/premium-portfolio-v1
+agent/reference-alignment-v2
 ~~~
 
 A branch principal só deve receber a versão após aprovação.

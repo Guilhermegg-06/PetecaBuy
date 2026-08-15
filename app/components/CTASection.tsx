@@ -1,33 +1,18 @@
 import Image from "next/image";
-import { Button } from "./ui/Button";
-import { FadeIn } from "./ui/FadeIn";
+import { ArrowRight } from "lucide-react";
+import { footerPromises } from "../data/content";
 
 export function CTASection() {
   return (
-    <section className="final-cta section" id="contato">
-      <span className="final-cta__grid" aria-hidden="true" />
-      <span className="final-cta__glow" aria-hidden="true" />
-      <FadeIn className="final-cta__inner">
-        <div className="final-cta__icon">
-          <Image
-            src="/assets/logo/petecabuy-icon.png"
-            width={104}
-            height={104}
-            alt="Símbolo oficial da PetecaBuy"
-          />
-        </div>
-        <p>O próximo passo está aqui</p>
-        <h2>
-          Tudo que você precisa,
-          <span>em um só lugar.</span>
-        </h2>
-        <div className="final-cta__copy">
-          <span>Tecnologia que facilita.</span>
-          <span>Qualidade em que você confia.</span>
-          <span>Experiência que conecta.</span>
-        </div>
-        <Button href="mailto:contato@petecabuy.com.br">Fale com a PetecaBuy</Button>
-      </FadeIn>
+    <section className="final-strip page-shell" id="contato">
+      <div className="final-strip__brand">
+        <span><Image src="/assets/logo/petecabuy-icon.png" width={66} height={66} alt="PetecaBuy" /></span>
+        <h2>Tudo que você precisa,<em>em um só lugar.</em></h2>
+      </div>
+      <div className="final-strip__promises">
+        {footerPromises.map((item) => { const Icon = item.icon; return <div key={item.label}><Icon size={18} /><span>{item.label}</span></div>; })}
+      </div>
+      <a className="final-strip__button" href="mailto:contato@petecabuy.com.br">Fale com a PetecaBuy <ArrowRight size={18} /></a>
     </section>
   );
 }
