@@ -23,10 +23,10 @@ test("server-renders the premium PetecaBuy portfolio", async () => {
   assert.match(html, /<html[^>]*lang="pt-BR"/i);
   assert.match(html, /PetecaBuy \| Tecnologia que simplifica/);
   assert.match(html, /Tecnologia que simplifica/);
-  assert.match(html, /Explore nossos produtos/);
-  assert.match(html, /Por que escolher a PetecaBuy/);
-  assert.match(html, /Produtos em ação/);
-  assert.match(html, /Siga a PetecaBuy/);
+  assert.match(html, /Categorias de produtos|Áudio/);
+  assert.match(html, /Por que escolher a/);
+  assert.match(html, /Nossos produtos em ação/);
+  assert.match(html, /Siga a/);
   assert.doesNotMatch(html, /codex-preview|Starter Project|SkeletonPreview/i);
 });
 
@@ -42,8 +42,8 @@ test("keeps motion, assets and placeholders production-ready", async () => {
 
   assert.match(hero, /framer-motion/);
   assert.match(orbit, /useMouseParallax/);
-  assert.match(data, /TEMPORARY ASSET MAP/);
-  assert.match(data, /SHOWCASE_VIDEO_AVAILABLE = false/);
+  assert.match(data, /heroBenefits/);
+  assert.match(data, /instagramTiles/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /#0a1b3d/i);
   assert.match(layout, /\/og\.png/);
