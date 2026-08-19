@@ -7,7 +7,8 @@ TypeScript, Vite/vinext e Framer Motion.
 
 - Tela 01 em azul institucional com símbolo, assinatura PetecaBuy e progresso
 - Tela 02 com a mensagem “PRÁTICO, RÁPIDO, CONFIÁVEL” e símbolo em grande escala
-- Transição contínua entre as duas telas, com entrada, deslocamento, escala e desfoque
+- As duas telas ficam empilhadas verticalmente: a segunda aparece ao rolar a página
+- A animação da segunda tela começa quando ela entra no campo de visão
 - Seção seguinte mantida apenas como um marcador mínimo para a próxima etapa
 - Suporte a `prefers-reduced-motion`
 - Layout responsivo com prioridade para celulares

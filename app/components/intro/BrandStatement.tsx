@@ -16,8 +16,8 @@ export function BrandStatement({ reducedMotion }: { reducedMotion: boolean }) {
       className="intro-screen intro-screen--statement"
       aria-label="Manifesto PetecaBuy: prático, rápido e confiável"
       initial={reducedMotion ? false : { opacity: 0, x: 28 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, amount: 0.35 }}
       transition={{
         duration: reducedMotion ? 0.18 : 0.5,
         ease: [0.22, 1, 0.36, 1],
@@ -26,7 +26,8 @@ export function BrandStatement({ reducedMotion }: { reducedMotion: boolean }) {
       <motion.h1
         className="brand-statement__words"
         initial="hidden"
-        animate="visible"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.45 }}
         variants={{
           hidden: {},
           visible: {
@@ -67,7 +68,8 @@ export function BrandStatement({ reducedMotion }: { reducedMotion: boolean }) {
             ? false
             : { x: 140, opacity: 0, scale: 0.94 }
         }
-        animate={{ x: 0, opacity: 1, scale: 1 }}
+        whileInView={{ x: 0, opacity: 1, scale: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
         transition={{
           duration: reducedMotion ? 0.01 : 0.95,
           delay: reducedMotion ? 0 : 0.3,

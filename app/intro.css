@@ -1,21 +1,19 @@
 .intro-experience {
   position: relative;
   width: 100%;
-  height: 100vh;
-  height: 100svh;
-  height: 100dvh;
-  min-height: 420px;
-  overflow: hidden;
+  min-height: 100vh;
+  overflow-x: clip;
   background: #0a1b3d;
   isolation: isolate;
   touch-action: pan-y;
 }
 
 .intro-screen {
-  position: absolute;
-  inset: 0;
+  position: relative;
   width: 100%;
-  height: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
   overflow: hidden;
   background: #0a1b3d;
 }
@@ -212,22 +210,22 @@
 
   .intro-screen--statement {
     padding:
-      max(76px, calc(10vh + env(safe-area-inset-top)))
-      max(16px, env(safe-area-inset-right))
+      max(112px, calc(18vh + env(safe-area-inset-top)))
+      max(8vw, env(safe-area-inset-right))
       max(34px, env(safe-area-inset-bottom))
-      max(16px, env(safe-area-inset-left));
+      max(8vw, env(safe-area-inset-left));
   }
 
   .brand-statement__words {
-    font-size: clamp(3.4rem, 17vw, 5.8rem);
-    letter-spacing: -0.06em;
-    line-height: 0.91;
+    font-size: clamp(2.8rem, 13vw, 4.8rem);
+    letter-spacing: -0.045em;
+    line-height: 1.02;
   }
 
   .brand-statement__symbol-entry {
-    right: -38vw;
-    bottom: -5vh;
-    width: clamp(410px, 118vw, 670px);
+    right: -16vw;
+    bottom: 5vh;
+    width: clamp(410px, 122vw, 670px);
   }
 }
 
@@ -237,12 +235,12 @@
   }
 
   .brand-statement__words {
-    font-size: clamp(2.95rem, 16.2vw, 4rem);
+    font-size: clamp(2.7rem, 13vw, 3.4rem);
   }
 
   .brand-statement__symbol-entry {
-    right: -45vw;
-    bottom: -2vh;
+    right: -18vw;
+    bottom: 5vh;
   }
 }
 
@@ -257,11 +255,11 @@
   }
 
   .brand-statement__words {
-    font-size: 2.78rem;
+    font-size: 2.55rem;
   }
 
   .brand-statement__symbol-entry {
-    right: -58vw;
+    right: -22vw;
     width: 430px;
   }
 }
@@ -272,16 +270,16 @@
   }
 
   .intro-screen--statement {
-    padding-top: max(48px, calc(7vh + env(safe-area-inset-top)));
+    padding-top: max(56px, calc(12vh + env(safe-area-inset-top)));
   }
 
   .brand-statement__words {
-    font-size: clamp(2.75rem, 14.5vw, 4.25rem);
-    line-height: 0.88;
+    font-size: clamp(2.55rem, 12.5vw, 3.8rem);
+    line-height: 0.98;
   }
 
   .brand-statement__symbol-entry {
-    bottom: -22vh;
+    bottom: -10vh;
   }
 }
 

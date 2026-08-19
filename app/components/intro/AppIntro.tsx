@@ -2,35 +2,17 @@
 
 /* eslint-disable @next/next/no-img-element -- direct static assets avoid the vinext fetchAsset adapter */
 
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import { BrandStatement } from "./BrandStatement";
 import { IntroScreen } from "./IntroScreen";
 
 export function AppIntro() {
-  const [screen, setScreen] = useState<"brand" | "statement">("brand");
-  const reducedMotion = useReducedMotion();
-
-  useEffect(() => {
-    const transitionTimer = window.setTimeout(
-      () => setScreen("statement"),
-      reducedMotion ? 1350 : 2850,
-    );
-
-    return () => window.clearTimeout(transitionTimer);
-  }, [reducedMotion]);
+  const reducedMotion = Boolean(useReducedMotion());
 
   return (
-    <>
-      <div className="intro-experience" aria-live="polite">
-        <AnimatePresence mode="wait">
-          {screen === "brand" ? (
-            <IntroScreen key="brand-screen" reducedMotion={Boolean(reducedMotion)} />
-          ) : (
-            <BrandStatement key="brand-statement" reducedMotion={Boolean(reducedMotion)} />
-          )}
-        </AnimatePresence>
-      </div>
+    <main className="intro-experience">
+      <IntroScreen reducedMotion={reducedMotion} />
+      <BrandStatement reducedMotion={reducedMotion} />
 
       <section className="landing-placeholder" aria-label="Próxima etapa da landing page">
         <motion.div
@@ -52,6 +34,6 @@ export function AppIntro() {
           <p>A landing PetecaBuy começa na próxima etapa.</p>
         </motion.div>
       </section>
-    </>
+    </main>
   );
 }

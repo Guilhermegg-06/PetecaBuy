@@ -11,11 +11,6 @@ export function IntroScreen({ reducedMotion }: { reducedMotion: boolean }) {
       aria-label="Entrada PetecaBuy"
       initial={reducedMotion ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
-      exit={
-        reducedMotion
-          ? { opacity: 0 }
-          : { opacity: 0, scale: 1.08, x: -18, filter: "blur(4px)" }
-      }
       transition={{
         duration: reducedMotion ? 0.18 : 0.55,
         ease: [0.22, 1, 0.36, 1],

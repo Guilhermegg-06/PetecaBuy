@@ -28,7 +28,7 @@ test("server-renders the PetecaBuy brand entrance", async () => {
   assert.doesNotMatch(html, /codex-preview|Starter Project|SkeletonPreview/i);
 });
 
-test("keeps intro motion, timing and official assets production-ready", async () => {
+test("keeps scroll-driven intro motion and official assets production-ready", async () => {
   const [appIntro, brandLogo, statement, css, layout, packageJson] = await Promise.all([
     readFile(new URL("../app/components/intro/AppIntro.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/components/intro/BrandLogo.tsx", import.meta.url), "utf8"),
@@ -38,8 +38,8 @@ test("keeps intro motion, timing and official assets production-ready", async ()
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(appIntro, /AnimatePresence/);
-  assert.match(appIntro, /2850/);
+  assert.match(appIntro, /<IntroScreen[^]*<BrandStatement/);
+  assert.doesNotMatch(appIntro, /AnimatePresence|setTimeout|2850/);
   assert.match(brandLogo, /petecabuy-wordmark\.png/);
   assert.match(brandLogo, /petecabuy-icon\.png/);
   assert.match(statement, /PRÁTICO/);
@@ -47,11 +47,15 @@ test("keeps intro motion, timing and official assets production-ready", async ()
   assert.match(statement, /CONFIÁVEL/);
   assert.match(statement, /x: -140/);
   assert.match(statement, /duration: 5/);
+  assert.match(statement, /whileInView/);
+  assert.match(statement, /viewport={{ once: true/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /#0a1b3d/i);
   assert.match(css, /#146ef5/i);
   assert.match(css, /100svh/);
   assert.match(css, /100dvh/);
+  assert.match(css, /min-height:.*100dvh/);
+  assert.match(css, /overflow-x:.*clip/);
   assert.match(css, /env\(safe-area-inset-top\)/);
   assert.match(css, /max-width:\s*340px/);
   assert.match(css, /max-height:\s*600px/);
