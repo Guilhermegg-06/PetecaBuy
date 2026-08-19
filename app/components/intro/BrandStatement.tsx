@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- direct static assets avoid the vinext fetchAsset adapter */
+
 import { motion } from "framer-motion";
 
 const words = [
@@ -83,12 +84,12 @@ export function BrandStatement({ reducedMotion }: { reducedMotion: boolean }) {
             ease: "easeInOut",
           }}
         >
-          <Image
+          <img
             src="/assets/logo/petecabuy-icon.png"
-            fill
-            priority
-            sizes="(max-width: 720px) 118vw, 55vw"
             alt="Símbolo oficial da PetecaBuy"
+            fetchPriority="high"
+            decoding="async"
+            draggable={false}
           />
         </motion.div>
       </motion.div>

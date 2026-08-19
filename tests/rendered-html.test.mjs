@@ -51,7 +51,14 @@ test("keeps intro motion, timing and official assets production-ready", async ()
   assert.match(css, /#0a1b3d/i);
   assert.match(css, /#146ef5/i);
   assert.match(css, /100svh/);
+  assert.match(css, /100dvh/);
+  assert.match(css, /env\(safe-area-inset-top\)/);
+  assert.match(css, /max-width:\s*340px/);
+  assert.match(css, /max-height:\s*600px/);
   assert.match(css, /mix-blend-mode:\s*lighten/);
+  assert.doesNotMatch(appIntro, /from "next\/image"/);
+  assert.doesNotMatch(brandLogo, /from "next\/image"/);
+  assert.doesNotMatch(statement, /from "next\/image"/);
   assert.match(layout, /\/og\.png/);
   assert.match(layout, /intro\.css/);
   assert.match(packageJson, /"framer-motion":/);

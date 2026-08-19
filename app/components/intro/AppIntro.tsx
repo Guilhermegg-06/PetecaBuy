@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- direct static assets avoid the vinext fetchAsset adapter */
+
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { BrandStatement } from "./BrandStatement";
@@ -38,12 +39,15 @@ export function AppIntro() {
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Image
+          <img
             src="/assets/logo/petecabuy-icon.png"
             width={54}
             height={54}
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
+            draggable={false}
           />
           <p>A landing PetecaBuy começa na próxima etapa.</p>
         </motion.div>

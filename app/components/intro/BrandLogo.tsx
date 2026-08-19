@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- direct static assets avoid the vinext fetchAsset adapter */
+
 import { motion } from "framer-motion";
 
 export function BrandLogo({ reducedMotion }: { reducedMotion: boolean }) {
@@ -28,13 +29,15 @@ export function BrandLogo({ reducedMotion }: { reducedMotion: boolean }) {
             : { duration: 1.15, times: [0, 0.42, 0.64, 1], delay: 0.16 }
         }
       >
-        <Image
+        <img
           src="/assets/logo/petecabuy-icon.png"
           width={150}
           height={150}
-          priority
           alt=""
           aria-hidden="true"
+          fetchPriority="high"
+          decoding="async"
+          draggable={false}
         />
       </motion.div>
 
@@ -52,12 +55,12 @@ export function BrandLogo({ reducedMotion }: { reducedMotion: boolean }) {
           ease: [0.22, 1, 0.36, 1],
         }}
       >
-        <Image
+        <img
           src="/assets/logo/petecabuy-wordmark.png"
-          fill
-          priority
-          sizes="(max-width: 720px) 92vw, 760px"
           alt="PetecaBuy"
+          fetchPriority="high"
+          decoding="async"
+          draggable={false}
         />
       </motion.div>
     </div>
