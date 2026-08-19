@@ -1,16 +1,19 @@
-# PetecaBuy — Landing page institucional
+# PetecaBuy — Abertura institucional
 
-Portfólio institucional premium da PetecaBuy, desenvolvido com React,
+Experiência visual mobile-first da PetecaBuy, desenvolvida com React,
 TypeScript, Vite/vinext e Framer Motion.
 
-## Experiência
+## Etapa atual
 
-- Header sticky responsivo com navegação suave
-- Hero compacto com núcleo PetecaBuy, produtos reais e parallax
-- Faixa horizontal com seis categorias e recortes dos produtos
-- Painéis de confiança, showcase e Instagram inspirados na referência
-- CTA institucional compacto e footer
-- Suporte a **prefers-reduced-motion**
+- Tela 01 em azul institucional com símbolo, assinatura PetecaBuy e progresso
+- Tela 02 com a mensagem “PRÁTICO, RÁPIDO, CONFIÁVEL” e símbolo em grande escala
+- Transição contínua entre as duas telas, com entrada, deslocamento, escala e desfoque
+- Seção seguinte mantida apenas como um marcador mínimo para a próxima etapa
+- Suporte a `prefers-reduced-motion`
+- Layout responsivo com prioridade para celulares
+
+A landing anterior continua preservada em `app/components`; apenas sua renderização
+foi isolada enquanto esta abertura aguarda aprovação.
 
 ## Stack
 
@@ -29,7 +32,7 @@ npm install
 npm run dev
 ~~~
 
-Abra a URL exibida no terminal.
+Abra `http://localhost:3000` no navegador.
 
 ## Validação
 
@@ -39,40 +42,28 @@ npx tsc --noEmit
 npm test
 ~~~
 
-## Assets
-
-Os arquivos finais devem ser inseridos nestas pastas:
+## Assets oficiais usados
 
 ~~~text
-public/assets/
-  logo/
-  products/
-  instagram/
-  videos/
+public/assets/logo/petecabuy-icon.png
+public/assets/logo/petecabuy-wordmark.png
 ~~~
 
-O conjunto visual principal está em
-**public/assets/products/hero-products-v3.png**. A imagem é reutilizada em
-recortes para manter coerência entre hero, categorias, showcase e Instagram.
+Os demais arquivos de logo, produtos, Instagram e vídeos permanecem preservados em
+`public/assets/` para as próximas etapas.
 
-## Estrutura
+## Estrutura da abertura
 
 ~~~text
 app/
   components/
-    ui/
-    Header.tsx
-    Hero.tsx
-    ProductOrbit.tsx
-    Categories.tsx
-    WhyPetecaBuy.tsx
-    ProductShowcase.tsx
-    InstagramSection.tsx
-    CTASection.tsx
-    Footer.tsx
-  data/
-  hooks/
-  globals.css
+    intro/
+      AppIntro.tsx
+      BrandLogo.tsx
+      BrandStatement.tsx
+      IntroProgress.tsx
+      IntroScreen.tsx
+  intro.css
   layout.tsx
   page.tsx
 ~~~
@@ -82,7 +73,7 @@ app/
 O desenvolvimento desta versão está isolado em:
 
 ~~~text
-agent/reference-alignment-v2
+agent/brand-intro-v1
 ~~~
 
 A branch principal só deve receber a versão após aprovação.
