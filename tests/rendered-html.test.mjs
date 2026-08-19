@@ -14,7 +14,7 @@ async function render() {
   );
 }
 
-test("server-renders the premium PetecaBuy portfolio", async () => {
+test("server-renders the PetecaBuy brand entrance", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
@@ -22,31 +22,49 @@ test("server-renders the premium PetecaBuy portfolio", async () => {
   const html = await response.text();
   assert.match(html, /<html[^>]*lang="pt-BR"/i);
   assert.match(html, /PetecaBuy \| Tecnologia que simplifica/);
-  assert.match(html, /Tecnologia que simplifica/);
-  assert.match(html, /Categorias de produtos|Áudio/);
-  assert.match(html, /Por que escolher a/);
-  assert.match(html, /Nossos produtos em ação/);
-  assert.match(html, /Siga a/);
+  assert.match(html, /Entrada PetecaBuy/);
+  assert.match(html, /Carregando experiência PetecaBuy/);
+  assert.match(html, /A landing PetecaBuy começa na próxima etapa/);
   assert.doesNotMatch(html, /codex-preview|Starter Project|SkeletonPreview/i);
 });
 
-test("keeps motion, assets and placeholders production-ready", async () => {
-  const [hero, orbit, data, css, layout, packageJson] = await Promise.all([
-    readFile(new URL("../app/components/Hero.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/components/ProductOrbit.tsx", import.meta.url), "utf8"),
-    readFile(new URL("../app/data/content.ts", import.meta.url), "utf8"),
-    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+test("keeps scroll-driven intro motion and official assets production-ready", async () => {
+  const [appIntro, brandLogo, statement, css, layout, packageJson] = await Promise.all([
+    readFile(new URL("../app/components/intro/AppIntro.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/intro/BrandLogo.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/intro/BrandStatement.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/intro.css", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../package.json", import.meta.url), "utf8"),
   ]);
 
-  assert.match(hero, /framer-motion/);
-  assert.match(orbit, /useMouseParallax/);
-  assert.match(data, /heroBenefits/);
-  assert.match(data, /instagramTiles/);
+  assert.match(appIntro, /<IntroScreen[^]*<BrandStatement/);
+  assert.doesNotMatch(appIntro, /AnimatePresence|setTimeout|2850/);
+  assert.match(brandLogo, /petecabuy-wordmark\.png/);
+  assert.match(brandLogo, /petecabuy-icon\.png/);
+  assert.match(statement, /PRÁTICO/);
+  assert.match(statement, /RÁPIDO/);
+  assert.match(statement, /CONFIÁVEL/);
+  assert.match(statement, /x: -140/);
+  assert.match(statement, /duration: 5/);
+  assert.match(statement, /whileInView/);
+  assert.match(statement, /viewport={{ once: true/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /#0a1b3d/i);
+  assert.match(css, /#146ef5/i);
+  assert.match(css, /100svh/);
+  assert.match(css, /100dvh/);
+  assert.match(css, /min-height:.*100dvh/);
+  assert.match(css, /overflow-x:.*clip/);
+  assert.match(css, /env\(safe-area-inset-top\)/);
+  assert.match(css, /max-width:\s*340px/);
+  assert.match(css, /max-height:\s*600px/);
+  assert.match(css, /mix-blend-mode:\s*lighten/);
+  assert.doesNotMatch(appIntro, /from "next\/image"/);
+  assert.doesNotMatch(brandLogo, /from "next\/image"/);
+  assert.doesNotMatch(statement, /from "next\/image"/);
   assert.match(layout, /\/og\.png/);
+  assert.match(layout, /intro\.css/);
   assert.match(packageJson, /"framer-motion":/);
   assert.match(packageJson, /"lucide-react":/);
   assert.doesNotMatch(packageJson, /"motion":/);
