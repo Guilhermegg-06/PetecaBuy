@@ -1,20 +1,18 @@
-# PetecaBuy — Abertura institucional
+# PetecaBuy
 
-Experiência visual mobile-first da PetecaBuy, desenvolvida com React,
-TypeScript, Vite/vinext e Framer Motion.
+Landing page institucional de lançamento da PetecaBuy. A página apresenta a
+marca, sua proposta de valor e os canais oficiais de atendimento sem funcionar
+como catálogo ou loja virtual.
 
-## Etapa atual
+## Direção
 
-- Tela 01 em azul institucional com símbolo, assinatura PetecaBuy e progresso
-- Tela 02 com a mensagem “PRÁTICO, RÁPIDO, CONFIÁVEL” e símbolo em grande escala
-- As duas telas ficam empilhadas verticalmente: a segunda aparece ao rolar a página
-- A animação da segunda tela começa quando ela entra no campo de visão
-- Seção seguinte mantida apenas como um marcador mínimo para a próxima etapa
-- Suporte a `prefers-reduced-motion`
-- Layout responsivo com prioridade para celulares
-
-A landing anterior continua preservada em `app/components`; apenas sua renderização
-foi isolada enquanto esta abertura aguarda aprovação.
+- Paleta travada ao azul-marinho `#031A43` e ao azul elétrico `#0082FF`
+- Hero assimétrico com composição de campanha própria
+- Conteúdo factual baseado na comunicação pública da marca
+- Motion por hierarquia, parallax leve e feedback tátil
+- Suporte a movimento e transparência reduzidos
+- Layout responsivo a partir de 320px
+- Metadados sociais com cartão exclusivo
 
 ## Stack
 
@@ -24,57 +22,28 @@ foi isolada enquanto esta abertura aguarda aprovação.
 - Framer Motion
 - Lucide React
 - Tailwind CSS 4
-- Cloudflare Workers / Sites
+- Cloudflare Workers e Sites
 
 ## Desenvolvimento
 
-~~~bash
+```bash
 npm install
 npm run dev
-~~~
-
-Abra `http://localhost:3000` no navegador.
+```
 
 ## Validação
 
-~~~bash
+```bash
 npm run lint
 npx tsc --noEmit
 npm test
-~~~
+```
 
-## Assets oficiais usados
+## Assets principais
 
-~~~text
+```text
 public/assets/logo/petecabuy-icon.png
 public/assets/logo/petecabuy-wordmark.png
-~~~
-
-Os demais arquivos de logo, produtos, Instagram e vídeos permanecem preservados em
-`public/assets/` para as próximas etapas.
-
-## Estrutura da abertura
-
-~~~text
-app/
-  components/
-    intro/
-      AppIntro.tsx
-      BrandLogo.tsx
-      BrandStatement.tsx
-      IntroProgress.tsx
-      IntroScreen.tsx
-  intro.css
-  layout.tsx
-  page.tsx
-~~~
-
-## Git
-
-O desenvolvimento desta versão está isolado em:
-
-~~~text
-agent/brand-intro-v1
-~~~
-
-A branch principal só deve receber a versão após aprovação.
+public/assets/campaign/petecabuy-hero.png
+public/og.png
+```
