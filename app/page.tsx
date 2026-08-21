@@ -1,6 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- Sites serves these campaign assets directly. */
 import {
-  ArrowRight,
   ArrowUpRight,
   AtSign,
   MessageCircle,
@@ -16,7 +15,7 @@ import {
 } from "./components/MotionPrimitives";
 
 const whatsappUrl =
-  "https://wa.me/5582999589051?text=Oi%2C%20PetecaBuy!%20Quero%20saber%20mais.";
+  "https://wa.me/558299589051?text=Oi%2C%20PetecaBuy!%20Quero%20saber%20mais.";
 const instagramUrl = "https://www.instagram.com/petecabuy/";
 
 const externalLinkProps = {
@@ -32,7 +31,7 @@ const principles = [
   },
   {
     word: "Rápido.",
-    description: "Menos etapas entre a sua escolha e a chegada do pedido.",
+    description: "Respostas diretas para você decidir sem perder tempo.",
     icon: Zap,
   },
   {
@@ -101,7 +100,7 @@ export default function Home() {
                 <MagneticLink
                   href={whatsappUrl}
                   className="action action--primary"
-                  ariaLabel="Comprar pelo WhatsApp da PetecaBuy"
+                  ariaLabel="Comprar pelo WhatsApp da PetecaBuy no número 82 9958-9051"
                   {...externalLinkProps}
                 >
                   <span>Comprar pelo WhatsApp</span>
@@ -198,7 +197,7 @@ export default function Home() {
               <MagneticLink
                 href={whatsappUrl}
                 className="action action--light"
-                ariaLabel="Começar uma conversa com a PetecaBuy no WhatsApp"
+                ariaLabel="Começar uma conversa com a PetecaBuy no WhatsApp 82 9958-9051"
                 {...externalLinkProps}
               >
                 <span>Começar agora</span>
@@ -226,7 +225,11 @@ export default function Home() {
         >
           <AtSign size={20} strokeWidth={1.7} aria-hidden="true" />
         </a>
-        <a href={whatsappUrl} {...externalLinkProps}>
+        <a
+          href={whatsappUrl}
+          aria-label="Comprar pelo WhatsApp da PetecaBuy no número 82 9958-9051"
+          {...externalLinkProps}
+        >
           <MessageCircle size={19} strokeWidth={1.8} aria-hidden="true" />
           <span>Comprar pelo WhatsApp</span>
         </a>
