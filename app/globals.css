@@ -5,7 +5,6 @@
   --navy: #0a1b3d;
   --blue: #146ef5;
   --ice: #e6f0ff;
-  --paper: #f4f6f9;
   --white: #ffffff;
   --ink-soft: rgba(255, 255, 255, 0.72);
   --ink-muted: rgba(255, 255, 255, 0.5);
@@ -520,29 +519,6 @@ main {
   line-height: 1.65;
 }
 
-.brand-world {
-  padding: 96px 0 0;
-  background: var(--blue);
-  color: var(--white);
-}
-
-.brand-world__heading {
-  display: grid;
-  gap: 26px;
-  padding-bottom: 46px;
-}
-
-.section-kicker {
-  margin: 0 0 14px;
-  color: currentColor;
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.brand-world h2,
-.journey h2,
 .final-cta h2 {
   margin: 0;
   font-size: clamp(2.75rem, 13vw, 6.2rem);
@@ -550,93 +526,6 @@ main {
   letter-spacing: -0.072em;
   line-height: 0.96;
   text-wrap: balance;
-}
-
-.brand-world__hint {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.7rem;
-  font-weight: 550;
-}
-
-.brand-world__hint svg {
-  animation: hint-pulse 1.8s ease-in-out infinite;
-}
-
-.brand-panorama-wrap {
-  border-top: 1px solid rgba(255, 255, 255, 0.35);
-  background: var(--navy);
-}
-
-.brand-panorama {
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-color: var(--blue) var(--navy);
-  scrollbar-width: thin;
-  touch-action: pan-x;
-}
-
-.brand-panorama:focus-visible {
-  outline-offset: -5px;
-}
-
-.brand-panorama img {
-  width: max(1040px, 100%);
-  max-width: none;
-  height: auto;
-}
-
-.journey {
-  padding-block: 108px;
-  background: var(--paper);
-  color: var(--navy);
-}
-
-.journey__grid {
-  display: grid;
-  gap: 56px;
-}
-
-.journey__heading > p:last-child {
-  max-width: 36ch;
-  margin: 22px 0 0;
-  color: rgba(10, 27, 61, 0.7);
-  font-size: 0.9rem;
-  line-height: 1.7;
-}
-
-.journey__steps {
-  border-top: 1px solid rgba(10, 27, 61, 0.22);
-}
-
-.journey-step {
-  display: grid;
-  min-height: 150px;
-  grid-template-columns: 40px 1fr;
-  gap: 18px;
-  align-items: start;
-  padding: 29px 0;
-  border-bottom: 1px solid rgba(10, 27, 61, 0.22);
-}
-
-.journey-step > svg {
-  margin-top: 4px;
-  color: var(--blue);
-}
-
-.journey-step span {
-  font-size: 1.55rem;
-  font-weight: 650;
-  letter-spacing: -0.05em;
-}
-
-.journey-step p {
-  max-width: 35ch;
-  margin: 9px 0 0;
-  color: rgba(10, 27, 61, 0.7);
-  font-size: 0.84rem;
-  line-height: 1.62;
 }
 
 .final-cta {
@@ -765,11 +654,6 @@ main {
   to { transform: translateX(-50%); }
 }
 
-@keyframes hint-pulse {
-  0%, 100% { transform: translateX(0); }
-  50% { transform: translateX(6px); }
-}
-
 @media (min-width: 720px) {
   body {
     padding-bottom: 0;
@@ -895,44 +779,6 @@ main {
     margin: 0;
   }
 
-  .brand-world {
-    padding-top: 126px;
-  }
-
-  .brand-world__heading {
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    padding-bottom: 64px;
-  }
-
-  .brand-panorama img {
-    width: 100%;
-  }
-
-  .journey {
-    padding-block: 148px;
-  }
-
-  .journey__grid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: 10vw;
-    align-items: start;
-  }
-
-  .journey__heading {
-    position: sticky;
-    top: 116px;
-  }
-
-  .journey h2 {
-    max-width: 8ch;
-  }
-
-  .journey-step {
-    min-height: 174px;
-    padding-block: 38px;
-  }
-
   .final-cta {
     padding-block: 166px;
   }
@@ -1011,8 +857,6 @@ main {
     padding-bottom: 160px;
   }
 
-  .brand-world h2,
-  .journey h2,
   .final-cta h2 {
     font-size: clamp(4.6rem, 7vw, 7.2rem);
   }

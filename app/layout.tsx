@@ -12,7 +12,7 @@ const poppins = Poppins({
 
 const pageTitle = "PetecaBuy | Tudo em um só lugar";
 const pageDescription =
-  "Tudo o que você precisa, com atendimento próximo e entrega para todo o Brasil.";
+  "Tudo o que você precisa, com atendimento próximo e uma experiência prática do início ao fim.";
 
 function resolveBaseUrl(requestHeaders: Headers) {
   const forwardedHost = requestHeaders.get("x-forwarded-host")?.split(",")[0]?.trim();
@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
     keywords: [
       "PetecaBuy",
       "compras online",
-      "entrega para todo o Brasil",
+      "loja online",
       "atendimento pelo WhatsApp",
     ],
     authors: [{ name: "PetecaBuy" }],

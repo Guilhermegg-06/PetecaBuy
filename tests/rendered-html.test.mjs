@@ -27,12 +27,11 @@ test("server-renders the PetecaBuy launch landing page", async () => {
   assert.match(html, /Prático/);
   assert.match(html, /Rápido/);
   assert.match(html, /Confiável/);
-  assert.match(html, /entrega para todo o Brasil/i);
   assert.match(html, /wa\.me\/5582999589051/);
   assert.match(html, /instagram\.com\/petecabuy/);
   assert.doesNotMatch(
     html,
-    /8,9 mil|132 publicações|headphones|wearables|Starter Project|codex-preview/i,
+    /Comprar pode ser simples|entrega para todo o Brasil|entrega rápida|até a entrega|identidade-visual|8,9 mil|132 publicações|headphones|wearables|Starter Project|codex-preview/i,
   );
 });
 
@@ -61,12 +60,16 @@ test("keeps the brand, motion and accessibility constraints production-ready", a
   assert.match(layout, /new URL\("\/og\.png", metadataBase\)/);
   assert.match(layout, /PetecaBuy \| Tudo em um só lugar/);
   assert.doesNotMatch(page, /from ["']next\/image["']/);
+  assert.doesNotMatch(`${page}\n${layout}`, /identidade-visual|entrega para todo o Brasil|entrega rápida|até a entrega/i);
 
   await Promise.all([
     access(new URL("../public/assets/logo/petecabuy-icon.png", import.meta.url)),
     access(new URL("../public/assets/logo/petecabuy-wordmark.png", import.meta.url)),
     access(new URL("../public/assets/campaign/petecabuy-hero-v2.png", import.meta.url)),
-    access(new URL("../public/assets/brand/identidade-visual.png", import.meta.url)),
     access(new URL("../public/og.png", import.meta.url)),
   ]);
+
+  await assert.rejects(
+    access(new URL("../public/assets/brand/identidade-visual.png", import.meta.url)),
+  );
 });

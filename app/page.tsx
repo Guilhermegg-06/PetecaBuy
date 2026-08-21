@@ -1,12 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- Sites serves these campaign assets directly. */
 import {
-  ArrowRight,
   ArrowUpRight,
   AtSign,
   MessageCircle,
   PackageCheck,
   ShieldCheck,
-  Truck,
   Zap,
 } from "lucide-react";
 import {
@@ -63,8 +61,7 @@ export default function Home() {
 
           <nav className="desktop-nav" aria-label="Navegação principal">
             <a href="#essencia">Essência</a>
-            <a href="#universo">Universo</a>
-            <a href="#jornada">Como comprar</a>
+            <a href="#contato">Contato</a>
           </nav>
 
           <a
@@ -95,8 +92,8 @@ export default function Home() {
                 <strong>só lugar.</strong>
               </h1>
               <p className="hero__description">
-                Tudo o que você precisa, com atendimento próximo e entrega para
-                todo o Brasil.
+                Tudo o que você precisa, com atendimento próximo e uma
+                experiência prática do início ao fim.
               </p>
 
               <div className="hero__actions">
@@ -126,7 +123,7 @@ export default function Home() {
               <figure className="hero-art">
                 <img
                   src="/assets/campaign/petecabuy-hero-v2.png"
-                  alt="Caixa de entrega PetecaBuy com a logo da marca em um cenário azul de movimento"
+                  alt="Caixa PetecaBuy com a logo da marca em um cenário azul de movimento"
                   width="1122"
                   height="1402"
                   fetchPriority="high"
@@ -157,7 +154,7 @@ export default function Home() {
             <Reveal className="statement__copy" delay={0.08}>
               <h2 id="essencia-title">
                 Facilitar sua vida com <strong>qualidade</strong>, preço justo e
-                entrega rápida.
+                atendimento próximo.
               </h2>
             </Reveal>
           </div>
@@ -180,74 +177,6 @@ export default function Home() {
               </Reveal>
             ))}
           </TraceStory>
-        </section>
-
-        <section className="brand-world" id="universo" aria-labelledby="universo-title">
-          <div className="site-shell brand-world__heading">
-            <Reveal>
-              <p className="section-kicker">Uma marca. Muitos pontos de contato.</p>
-              <h2 id="universo-title">O universo PetecaBuy.</h2>
-            </Reveal>
-            <Reveal className="brand-world__hint" delay={0.08}>
-              <ArrowRight size={19} strokeWidth={1.7} aria-hidden="true" />
-              <span>Deslize para explorar</span>
-            </Reveal>
-          </div>
-
-          <Reveal className="brand-panorama-wrap" amount={0.1}>
-            <div
-              className="brand-panorama"
-              role="region"
-              aria-label="Aplicações da identidade visual PetecaBuy"
-              tabIndex={0}
-            >
-              <img
-                src="/assets/brand/identidade-visual.png"
-                alt="Identidade visual PetecaBuy aplicada no Instagram, embalagens, uniforme, veículo de entrega e aplicativo"
-                width="1536"
-                height="1024"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-          </Reveal>
-        </section>
-
-        <section className="journey" id="jornada" aria-labelledby="jornada-title">
-          <div className="site-shell journey__grid">
-            <Reveal className="journey__heading">
-              <p className="section-kicker">Da conversa até a entrega</p>
-              <h2 id="jornada-title">Comprar pode ser simples.</h2>
-              <p>
-                Um contato direto deixa cada decisão mais leve e cada etapa mais
-                clara.
-              </p>
-            </Reveal>
-
-            <div className="journey__steps">
-              <Reveal className="journey-step" delay={0.02}>
-                <MessageCircle size={23} strokeWidth={1.6} aria-hidden="true" />
-                <div>
-                  <span>Chame</span>
-                  <p>Conte pelo WhatsApp o que você está procurando.</p>
-                </div>
-              </Reveal>
-              <Reveal className="journey-step" delay={0.08}>
-                <PackageCheck size={23} strokeWidth={1.6} aria-hidden="true" />
-                <div>
-                  <span>Escolha</span>
-                  <p>Receba orientação e siga com segurança.</p>
-                </div>
-              </Reveal>
-              <Reveal className="journey-step" delay={0.14}>
-                <Truck size={23} strokeWidth={1.6} aria-hidden="true" />
-                <div>
-                  <span>Receba</span>
-                  <p>Acompanhe seu pedido até a entrega.</p>
-                </div>
-              </Reveal>
-            </div>
-          </div>
         </section>
 
         <section className="final-cta" id="contato" aria-labelledby="cta-title">
