@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- Sites serves these campaign assets directly. */
 import {
+  ArrowRight,
   ArrowUpRight,
   AtSign,
   MessageCircle,
