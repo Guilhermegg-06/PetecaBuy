@@ -10,9 +10,9 @@ const poppins = Poppins({
   display: "swap",
 });
 
-const pageTitle = "PetecaBuy | Comprar ficou mais simples";
+const pageTitle = "PetecaBuy | Tudo em um só lugar";
 const pageDescription =
-  "Praticidade, rapidez e confiança para facilitar suas compras, todos os dias, com entrega para todo o Brasil.";
+  "Tudo o que você precisa, com atendimento próximo e entrega para todo o Brasil.";
 
 function resolveBaseUrl(requestHeaders: Headers) {
   const forwardedHost = requestHeaders.get("x-forwarded-host")?.split(",")[0]?.trim();
@@ -68,9 +68,9 @@ export async function generateMetadata(): Promise<Metadata> {
       images: [
         {
           url: socialImage,
-          width: 1732,
-          height: 909,
-          alt: "PetecaBuy. Comprar ficou mais simples.",
+          width: 1733,
+          height: 908,
+          alt: "PetecaBuy. Tudo em um só lugar.",
         },
       ],
     },
@@ -86,7 +86,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#031A43",
+  themeColor: "#0A1B3D",
   colorScheme: "dark",
 };
 
@@ -101,7 +101,7 @@ export default function RootLayout({
         <link
           rel="preload"
           as="image"
-          href="/assets/campaign/petecabuy-hero.png"
+          href="/assets/campaign/petecabuy-hero-v2.png"
         />
       </head>
       <body className={poppins.variable}>{children}</body>

@@ -1,17 +1,19 @@
+/* eslint-disable @next/next/no-img-element -- Sites serves these campaign assets directly. */
 import {
+  ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
+  AtSign,
   MessageCircle,
   PackageCheck,
   ShieldCheck,
   Truck,
   Zap,
 } from "lucide-react";
-import Image from "next/image";
 import {
   MagneticLink,
   ParallaxVisual,
   Reveal,
+  TraceStory,
 } from "./components/MotionPrimitives";
 
 const whatsappUrl =
@@ -23,247 +25,255 @@ const externalLinkProps = {
   rel: "noreferrer",
 };
 
+const principles = [
+  {
+    word: "Prático.",
+    description: "Você explica o que procura e recebe um atendimento direto.",
+    icon: PackageCheck,
+  },
+  {
+    word: "Rápido.",
+    description: "Menos etapas entre a sua escolha e a chegada do pedido.",
+    icon: Zap,
+  },
+  {
+    word: "Confiável.",
+    description: "Cuidado, clareza e suporte em cada parte da compra.",
+    icon: ShieldCheck,
+  },
+];
+
 export default function Home() {
   return (
     <>
       <header className="site-header">
         <div className="site-header__inner site-shell">
-          <a className="brand-mark" href="#inicio" aria-label="PetecaBuy, início">
-            <Image
+          <a className="brand" href="#inicio" aria-label="PetecaBuy, início">
+            <img
+              className="brand__icon"
               src="/assets/logo/petecabuy-icon.png"
               alt=""
               width="500"
               height="500"
             />
-            <span className="sr-only">PetecaBuy</span>
+            <span className="brand__name">
+              Peteca<strong>Buy</strong>
+            </span>
           </a>
 
           <nav className="desktop-nav" aria-label="Navegação principal">
-            <a href="#sobre">Sobre</a>
-            <a href="#como-funciona">Como funciona</a>
-            <a href={instagramUrl} {...externalLinkProps}>
-              Instagram
-            </a>
+            <a href="#essencia">Essência</a>
+            <a href="#universo">Universo</a>
+            <a href="#jornada">Como comprar</a>
           </nav>
 
-          <MagneticLink
-            href={whatsappUrl}
-            className="button button--primary button--header"
-            ariaLabel="Falar no WhatsApp da PetecaBuy"
+          <a
+            className="header-contact"
+            href={instagramUrl}
+            aria-label="Abrir Instagram da PetecaBuy"
             {...externalLinkProps}
           >
-            <MessageCircle size={17} strokeWidth={1.8} aria-hidden="true" />
-            <span>Falar no WhatsApp</span>
-          </MagneticLink>
+            <AtSign size={19} strokeWidth={1.7} aria-hidden="true" />
+          </a>
         </div>
       </header>
 
       <main>
         <section className="hero" id="inicio" aria-labelledby="hero-title">
+          <div className="hero__light" aria-hidden="true" />
+          <div className="hero__beam hero__beam--one" aria-hidden="true" />
+          <div className="hero__beam hero__beam--two" aria-hidden="true" />
+
           <div className="hero__grid site-shell">
-            <Reveal className="hero__copy" amount={0.1}>
-              <p className="eyebrow">Facilitando suas compras, todos os dias.</p>
+            <Reveal className="hero__copy" amount={0.08}>
+              <p className="eyebrow">
+                <span aria-hidden="true" />
+                Sua próxima compra começa aqui
+              </p>
               <h1 id="hero-title">
-                Comprar ficou <span>mais simples.</span>
+                <span>Tudo em um</span>
+                <strong>só lugar.</strong>
               </h1>
               <p className="hero__description">
-                Praticidade, rapidez e confiança para facilitar suas compras,
-                todos os dias, com entrega para todo o Brasil.
+                Tudo o que você precisa, com atendimento próximo e entrega para
+                todo o Brasil.
               </p>
 
-              <div className="hero__actions" aria-label="Ações principais">
+              <div className="hero__actions">
                 <MagneticLink
                   href={whatsappUrl}
-                  className="button button--primary"
-                  ariaLabel="Falar no WhatsApp da PetecaBuy"
+                  className="action action--primary"
+                  ariaLabel="Comprar pelo WhatsApp da PetecaBuy"
                   {...externalLinkProps}
                 >
-                  <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
-                  <span>Falar no WhatsApp</span>
+                  <span>Comprar pelo WhatsApp</span>
+                  <ArrowUpRight size={19} strokeWidth={1.8} aria-hidden="true" />
                 </MagneticLink>
 
                 <a
-                  className="button button--secondary"
+                  className="action-link"
                   href={instagramUrl}
-                  aria-label="Ver Instagram da PetecaBuy"
+                  aria-label="Conhecer a PetecaBuy no Instagram"
                   {...externalLinkProps}
                 >
-                  <span>Ver Instagram</span>
-                  <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                  <AtSign size={17} strokeWidth={1.7} aria-hidden="true" />
+                  <span>Ver no Instagram</span>
                 </a>
               </div>
             </Reveal>
 
             <ParallaxVisual className="hero__visual">
               <figure className="hero-art">
-                <Image
-                  src="/assets/campaign/petecabuy-hero.png"
-                  alt="Caixa de entrega azul-marinho cercada por aros de vidro e reflexos azuis"
-                  width="1690"
-                  height="931"
+                <img
+                  src="/assets/campaign/petecabuy-hero-v2.png"
+                  alt="Caixa de entrega PetecaBuy com a logo da marca em um cenário azul de movimento"
+                  width="1122"
+                  height="1402"
                   fetchPriority="high"
                   decoding="async"
                 />
+                <figcaption>
+                  <span>PetecaBuy</span>
+                  <span>Prático / Rápido / Confiável</span>
+                </figcaption>
               </figure>
             </ParallaxVisual>
           </div>
-
-          <div className="delivery-band site-shell" role="note">
-            <div>
-              <Truck size={19} strokeWidth={1.8} aria-hidden="true" />
-              <strong>Entrega para todo o Brasil</strong>
-            </div>
-            <span>Atendimento direto pelo WhatsApp</span>
-          </div>
         </section>
 
-        <section className="section manifesto" id="sobre" aria-labelledby="sobre-title">
-          <div className="site-shell">
-            <Reveal className="section-heading">
-              <h2 id="sobre-title">
-                A compra certa, <span>sem complicação.</span>
-              </h2>
-              <p>
-                A PetecaBuy encurta caminhos com atendimento próximo, uma jornada
-                clara e a tranquilidade de comprar com confiança.
-              </p>
+        <div className="kinetic-band" aria-hidden="true">
+          <div className="kinetic-band__track">
+            <span>Prático</span><i>•</i><span>Rápido</span><i>•</i><span>Confiável</span><i>•</i>
+            <span>Prático</span><i>•</i><span>Rápido</span><i>•</i><span>Confiável</span><i>•</i>
+          </div>
+        </div>
+
+        <section className="statement" id="essencia" aria-labelledby="essencia-title">
+          <div className="site-shell statement__grid">
+            <Reveal className="statement__label">
+              <span>PetecaBuy</span>
+              <span>Feita para facilitar</span>
             </Reveal>
-
-            <div className="benefit-grid">
-              <Reveal className="benefit benefit--lead" delay={0.04}>
-                <span className="benefit__icon" aria-hidden="true">
-                  <PackageCheck size={28} strokeWidth={1.6} />
-                </span>
-                <div>
-                  <h3>Prático.</h3>
-                  <p>
-                    Você fala com a gente, explica o que procura e segue com
-                    clareza.
-                  </p>
-                </div>
-              </Reveal>
-
-              <Reveal className="benefit benefit--speed" delay={0.1}>
-                <span className="benefit__icon" aria-hidden="true">
-                  <Zap size={25} strokeWidth={1.6} />
-                </span>
-                <div>
-                  <h3>Rápido.</h3>
-                  <p>Respostas diretas para você não perder tempo.</p>
-                </div>
-              </Reveal>
-
-              <Reveal className="benefit benefit--trust" delay={0.16}>
-                <span className="benefit__icon" aria-hidden="true">
-                  <ShieldCheck size={25} strokeWidth={1.6} />
-                </span>
-                <div>
-                  <h3>Confiável.</h3>
-                  <p>Cuidado em cada etapa, do atendimento à entrega.</p>
-                </div>
-              </Reveal>
-            </div>
+            <Reveal className="statement__copy" delay={0.08}>
+              <h2 id="essencia-title">
+                Facilitar sua vida com <strong>qualidade</strong>, preço justo e
+                entrega rápida.
+              </h2>
+            </Reveal>
           </div>
         </section>
 
-        <section
-          className="section journey"
-          id="como-funciona"
-          aria-labelledby="journey-title"
-        >
-          <div className="site-shell">
-            <Reveal className="brand-stage" amount={0.18}>
-              <Image
-                src="/assets/logo/petecabuy-wordmark.png"
-                alt="PetecaBuy"
-                width="1672"
-                height="941"
+        <section className="principles" aria-label="A essência PetecaBuy">
+          <TraceStory className="site-shell principles__inner">
+            {principles.map(({ word, description, icon: Icon }, index) => (
+              <Reveal
+                className="principle"
+                delay={index * 0.06}
+                amount={0.24}
+                key={word}
+              >
+                <span className="principle__icon" aria-hidden="true">
+                  <Icon size={24} strokeWidth={1.55} />
+                </span>
+                <h3>{word}</h3>
+                <p>{description}</p>
+              </Reveal>
+            ))}
+          </TraceStory>
+        </section>
+
+        <section className="brand-world" id="universo" aria-labelledby="universo-title">
+          <div className="site-shell brand-world__heading">
+            <Reveal>
+              <p className="section-kicker">Uma marca. Muitos pontos de contato.</p>
+              <h2 id="universo-title">O universo PetecaBuy.</h2>
+            </Reveal>
+            <Reveal className="brand-world__hint" delay={0.08}>
+              <ArrowRight size={19} strokeWidth={1.7} aria-hidden="true" />
+              <span>Deslize para explorar</span>
+            </Reveal>
+          </div>
+
+          <Reveal className="brand-panorama-wrap" amount={0.1}>
+            <div
+              className="brand-panorama"
+              role="region"
+              aria-label="Aplicações da identidade visual PetecaBuy"
+              tabIndex={0}
+            >
+              <img
+                src="/assets/brand/identidade-visual.png"
+                alt="Identidade visual PetecaBuy aplicada no Instagram, embalagens, uniforme, veículo de entrega e aplicativo"
+                width="1536"
+                height="1024"
                 loading="lazy"
                 decoding="async"
               />
+            </div>
+          </Reveal>
+        </section>
+
+        <section className="journey" id="jornada" aria-labelledby="jornada-title">
+          <div className="site-shell journey__grid">
+            <Reveal className="journey__heading">
+              <p className="section-kicker">Da conversa até a entrega</p>
+              <h2 id="jornada-title">Comprar pode ser simples.</h2>
+              <p>
+                Um contato direto deixa cada decisão mais leve e cada etapa mais
+                clara.
+              </p>
             </Reveal>
 
-            <div className="journey__grid">
-              <Reveal className="journey__intro">
-                <h2 id="journey-title">Do primeiro contato até a entrega.</h2>
-                <p>
-                  Uma experiência direta, pensada para deixar cada decisão mais
-                  simples.
-                </p>
-                <Image
-                  className="journey__mark"
-                  src="/assets/logo/petecabuy-icon.png"
-                  alt=""
-                  width="500"
-                  height="500"
-                  loading="lazy"
-                />
+            <div className="journey__steps">
+              <Reveal className="journey-step" delay={0.02}>
+                <MessageCircle size={23} strokeWidth={1.6} aria-hidden="true" />
+                <div>
+                  <span>Chame</span>
+                  <p>Conte pelo WhatsApp o que você está procurando.</p>
+                </div>
               </Reveal>
-
-              <div className="journey__steps" aria-label="Como funciona">
-                <Reveal className="journey-step" delay={0.02}>
-                  <MessageCircle size={24} strokeWidth={1.6} aria-hidden="true" />
-                  <div>
-                    <h3>Converse</h3>
-                    <p>Conte pelo WhatsApp o que você procura.</p>
-                  </div>
-                </Reveal>
-
-                <Reveal className="journey-step" delay={0.08}>
-                  <CheckCircle2 size={24} strokeWidth={1.6} aria-hidden="true" />
-                  <div>
-                    <h3>Escolha</h3>
-                    <p>Receba um atendimento direto para decidir com clareza.</p>
-                  </div>
-                </Reveal>
-
-                <Reveal className="journey-step" delay={0.14}>
-                  <Truck size={24} strokeWidth={1.6} aria-hidden="true" />
-                  <div>
-                    <h3>Receba</h3>
-                    <p>A PetecaBuy entrega para todo o Brasil.</p>
-                  </div>
-                </Reveal>
-              </div>
+              <Reveal className="journey-step" delay={0.08}>
+                <PackageCheck size={23} strokeWidth={1.6} aria-hidden="true" />
+                <div>
+                  <span>Escolha</span>
+                  <p>Receba orientação e siga com segurança.</p>
+                </div>
+              </Reveal>
+              <Reveal className="journey-step" delay={0.14}>
+                <Truck size={23} strokeWidth={1.6} aria-hidden="true" />
+                <div>
+                  <span>Receba</span>
+                  <p>Acompanhe seu pedido até a entrega.</p>
+                </div>
+              </Reveal>
             </div>
           </div>
         </section>
 
-        <section className="section final-cta" id="contato" aria-labelledby="cta-title">
-          <div className="site-shell">
-            <Reveal className="final-cta__content" amount={0.2}>
-              <Image
-                className="final-cta__mark"
+        <section className="final-cta" id="contato" aria-labelledby="cta-title">
+          <div className="final-cta__beam" aria-hidden="true" />
+          <div className="site-shell final-cta__inner">
+            <Reveal className="final-cta__brand">
+              <img
                 src="/assets/logo/petecabuy-icon.png"
                 alt=""
                 width="500"
                 height="500"
                 loading="lazy"
               />
-              <h2 id="cta-title">Seu próximo pedido começa com uma mensagem.</h2>
-              <p>Fale com a PetecaBuy e conte o que você procura.</p>
-
-              <div className="final-cta__actions">
-                <MagneticLink
-                  href={whatsappUrl}
-                  className="button button--primary"
-                  ariaLabel="Falar no WhatsApp da PetecaBuy"
-                  {...externalLinkProps}
-                >
-                  <MessageCircle size={18} strokeWidth={1.8} aria-hidden="true" />
-                  <span>Falar no WhatsApp</span>
-                </MagneticLink>
-
-                <a
-                  className="text-link"
-                  href={instagramUrl}
-                  aria-label="Ver Instagram da PetecaBuy"
-                  {...externalLinkProps}
-                >
-                  <span>Ver Instagram</span>
-                  <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-                </a>
-              </div>
+              <span>Peteca<strong>Buy</strong></span>
+            </Reveal>
+            <Reveal className="final-cta__copy" delay={0.08}>
+              <h2 id="cta-title">O que você procura pode estar a uma mensagem.</h2>
+              <MagneticLink
+                href={whatsappUrl}
+                className="action action--light"
+                ariaLabel="Começar uma conversa com a PetecaBuy no WhatsApp"
+                {...externalLinkProps}
+              >
+                <span>Começar agora</span>
+                <ArrowUpRight size={20} strokeWidth={1.8} aria-hidden="true" />
+              </MagneticLink>
             </Reveal>
           </div>
         </section>
@@ -272,9 +282,25 @@ export default function Home() {
       <footer className="site-footer">
         <div className="site-shell site-footer__inner">
           <span>© 2026 PetecaBuy</span>
-          <span>Prático. Rápido. Confiável.</span>
+          <a href={instagramUrl} {...externalLinkProps}>
+            @petecabuy <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
         </div>
       </footer>
+
+      <div className="mobile-action" aria-label="Atalho para contato">
+        <a
+          href={instagramUrl}
+          aria-label="Abrir Instagram da PetecaBuy"
+          {...externalLinkProps}
+        >
+          <AtSign size={20} strokeWidth={1.7} aria-hidden="true" />
+        </a>
+        <a href={whatsappUrl} {...externalLinkProps}>
+          <MessageCircle size={19} strokeWidth={1.8} aria-hidden="true" />
+          <span>Comprar pelo WhatsApp</span>
+        </a>
+      </div>
     </>
   );
 }

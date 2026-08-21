@@ -21,13 +21,13 @@ test("server-renders the PetecaBuy launch landing page", async () => {
 
   const html = await response.text();
   assert.match(html, /<html[^>]*lang="pt-BR"/i);
-  assert.match(html, /PetecaBuy \| Comprar ficou mais simples/);
-  assert.match(html, /Comprar ficou/);
-  assert.match(html, /mais simples/);
+  assert.match(html, /PetecaBuy \| Tudo em um só lugar/);
+  assert.match(html, /Tudo em um/);
+  assert.match(html, /só lugar/);
   assert.match(html, /Prático/);
   assert.match(html, /Rápido/);
   assert.match(html, /Confiável/);
-  assert.match(html, /Entrega para todo o Brasil/);
+  assert.match(html, /entrega para todo o Brasil/i);
   assert.match(html, /wa\.me\/5582999589051/);
   assert.match(html, /instagram\.com\/petecabuy/);
   assert.doesNotMatch(
@@ -44,13 +44,14 @@ test("keeps the brand, motion and accessibility constraints production-ready", a
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
   ]);
 
-  assert.match(css, /--navy:\s*#031a43/i);
-  assert.match(css, /--blue:\s*#0082ff/i);
+  assert.match(css, /--navy:\s*#0a1b3d/i);
+  assert.match(css, /--blue:\s*#146ef5/i);
   assert.match(css, /min-height:\s*100dvh/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /prefers-reduced-transparency:\s*reduce/);
   assert.match(css, /env\(safe-area-inset-top\)/);
   assert.match(css, /min-width:\s*320px/);
+  assert.doesNotMatch(css, /border-radius\s*:/i);
   assert.match(motion, /useReducedMotion/);
   assert.match(motion, /useScroll/);
   assert.match(motion, /useMotionValue/);
@@ -58,12 +59,14 @@ test("keeps the brand, motion and accessibility constraints production-ready", a
   assert.doesNotMatch(`${page}\n${layout}`, /[—–]/);
   assert.doesNotMatch(page, /setTimeout|requestAnimationFrame/);
   assert.match(layout, /new URL\("\/og\.png", metadataBase\)/);
-  assert.match(layout, /PetecaBuy \| Comprar ficou mais simples/);
+  assert.match(layout, /PetecaBuy \| Tudo em um só lugar/);
+  assert.doesNotMatch(page, /from ["']next\/image["']/);
 
   await Promise.all([
     access(new URL("../public/assets/logo/petecabuy-icon.png", import.meta.url)),
     access(new URL("../public/assets/logo/petecabuy-wordmark.png", import.meta.url)),
-    access(new URL("../public/assets/campaign/petecabuy-hero.png", import.meta.url)),
+    access(new URL("../public/assets/campaign/petecabuy-hero-v2.png", import.meta.url)),
+    access(new URL("../public/assets/brand/identidade-visual.png", import.meta.url)),
     access(new URL("../public/og.png", import.meta.url)),
   ]);
 });

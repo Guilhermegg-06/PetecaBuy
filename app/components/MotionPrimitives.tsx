@@ -75,6 +75,37 @@ export function ParallaxVisual({ children, className }: ParallaxVisualProps) {
   );
 }
 
+type TraceStoryProps = {
+  children: ReactNode;
+  className?: string;
+};
+
+export function TraceStory({ children, className }: TraceStoryProps) {
+  const storyRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: storyRef,
+    offset: ["start 78%", "end 35%"],
+  });
+  const progress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 28,
+    mass: 0.25,
+  });
+
+  return (
+    <div ref={storyRef} className={["trace-story", className].filter(Boolean).join(" ")}>
+      <span className="trace-story__line" aria-hidden="true">
+        <motion.span
+          className="trace-story__progress"
+          style={{ scaleY: reduceMotion ? 1 : progress }}
+        />
+      </span>
+      {children}
+    </div>
+  );
+}
+
 type MagneticLinkProps = {
   href: string;
   children: ReactNode;
